@@ -1,0 +1,63 @@
+{
+  "category": {
+    "zh": "MOS 风格化",
+    "en": "MOS Stylize"
+  },
+  "name": {
+    "zh": "mos_半调网点",
+    "en": "mos_halftone"
+  },
+  "description": {
+    "zh": "统一半调网点插件（融合 S_HalfTone 与 S_HalfToneColor）：支持黑白单色、CMYK 减法分色套印、RGB 加法分色及波普原色网点；提供圆点、菱形、线网、十字、方形 5 种等面积网点与单元格抗锯齿平均采样。",
+    "en": "Unified halftone screen plugin combining S_HalfTone and S_HalfToneColor: supports B&W Monochrome, subtractive CMYK separation, additive RGB separation, and pop-art original color dots with 5 equal-area dot shapes and anti-aliased cell averaging."
+  },
+  "groups": {
+    "网点与采样": { "zh": "网点与采样", "en": "Grid & Sampling" },
+    "色调调整": { "zh": "色调调整", "en": "Tone Adjustment" },
+    "分色角度": { "zh": "分色角度", "en": "Screen Angles" },
+    "颜色": { "zh": "颜色", "en": "Colors" },
+    "输出": { "zh": "输出", "en": "Output" }
+  },
+  "params": {
+    "color_mode": {
+      "name": { "zh": "色彩模式", "en": "Color Mode" },
+      "options": {
+        "zh": ["黑白单色", "CMYK 分色", "RGB 分色", "原色网点"],
+        "en": ["B&W Monochrome", "CMYK Separation", "RGB Separation", "Original Color Dots"]
+      }
+    },
+    "dot_shape": {
+      "name": { "zh": "网点形状", "en": "Dot Shape" },
+      "options": {
+        "zh": ["圆点", "菱形", "线网", "十字", "方形"],
+        "en": ["Circle", "Diamond", "Line Screen", "Cross", "Square"]
+      }
+    },
+    "frequency": { "name": { "zh": "网点频密", "en": "Frequency" } },
+    "angle": { "name": { "zh": "主角度", "en": "Master Angle" } },
+    "softness": { "name": { "zh": "边缘柔化 %", "en": "Softness %" } },
+    "sampling_mode": {
+      "name": { "zh": "采样方式", "en": "Sampling Mode" },
+      "options": {
+        "zh": ["单元格平均 (抗锯齿)", "连续过渡", "单元格中心"],
+        "en": ["Cell Average (AA)", "Continuous Smooth", "Cell Center"]
+      }
+    },
+    "dot_gain": { "name": { "zh": "网点扩大 %", "en": "Dot Gain %" } },
+    "offset_x": { "name": { "zh": "网格偏移 X %", "en": "Grid Offset X %" } },
+    "offset_y": { "name": { "zh": "网格偏移 Y %", "en": "Grid Offset Y %" } },
+    "brightness": { "name": { "zh": "亮度 %", "en": "Brightness %" } },
+    "contrast": { "name": { "zh": "对比度 %", "en": "Contrast %" } },
+    "invert": { "name": { "zh": "反转网点", "en": "Invert Dots" } },
+    "c_angle": { "name": { "zh": "青 / 红角度 (C/R)", "en": "C / R Angle" } },
+    "m_angle": { "name": { "zh": "品红 / 绿角度 (M/G)", "en": "M / G Angle" } },
+    "y_angle": { "name": { "zh": "黄 / 蓝角度 (Y/B)", "en": "Y / B Angle" } },
+    "k_angle": { "name": { "zh": "黑版角度 (K)", "en": "K Angle" } },
+    "black_gen": { "name": { "zh": "黑版生成 (GCR) %", "en": "Black Generation (GCR) %" } },
+    "fg_color": { "name": { "zh": "油墨 / 前景色", "en": "Ink / Foreground Color" } },
+    "bg_color": { "name": { "zh": "纸张 / 背景色", "en": "Paper / Background Color" } },
+    "rgb_dark_base": { "name": { "zh": "RGB 分色强制黑底", "en": "Dark Base for RGB Mode" } },
+    "preserve_alpha": { "name": { "zh": "保留透明通道", "en": "Preserve Alpha" } },
+    "mix": { "name": { "zh": "总体混合 %", "en": "Mix %" } }
+  }
+}
