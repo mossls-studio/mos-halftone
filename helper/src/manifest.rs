@@ -8,20 +8,20 @@ use serde_json::{json, Value};
 
 // Flat parameter indices (28 f64 values total)
 pub const I_COLOR_MODE: usize = 0;
+
 pub const I_DOT_SHAPE: usize = 1;
 pub const I_FREQUENCY: usize = 2;
-pub const I_ANGLE: usize = 3;
-pub const I_SOFTNESS: usize = 4;
-
+pub const I_SOFTNESS: usize = 3;
+pub const I_DOT_GAIN: usize = 4;
 pub const I_SAMPLING_MODE: usize = 5;
-pub const I_DOT_GAIN: usize = 6;
-pub const I_OFFSET_X: usize = 7;
-pub const I_OFFSET_Y: usize = 8;
+pub const I_OFFSET_X: usize = 6;
+pub const I_OFFSET_Y: usize = 7;
 
-pub const I_BRIGHTNESS: usize = 9;
-pub const I_CONTRAST: usize = 10;
-pub const I_INVERT: usize = 11;
+pub const I_BRIGHTNESS: usize = 8;
+pub const I_CONTRAST: usize = 9;
+pub const I_INVERT: usize = 10;
 
+pub const I_ANGLE: usize = 11;
 pub const I_C_ANGLE: usize = 12;
 pub const I_M_ANGLE: usize = 13;
 pub const I_Y_ANGLE: usize = 14;
@@ -62,12 +62,15 @@ pub fn manifest() -> Value {
                 "options": ["黑白单色", "CMYK 分色", "RGB 分色", "原色网点"],
                 "default": 0
             },
+
+            // Grid & Sampling
             {
                 "id": "dot_shape",
                 "name": "网点形状",
                 "type": "popup",
                 "options": ["圆点", "菱形", "线网", "十字", "方形"],
-                "default": 0
+                "default": 0,
+                "group": "网点与采样"
             },
             {
                 "id": "frequency",
@@ -78,13 +81,8 @@ pub fn manifest() -> Value {
                 "max": 400.0,
                 "sliderMin": 10.0,
                 "sliderMax": 200.0,
-                "decimals": 1
-            },
-            {
-                "id": "angle",
-                "name": "主角度",
-                "type": "angle",
-                "default": 0.0
+                "decimals": 1,
+                "group": "网点与采样"
             },
             {
                 "id": "softness",
@@ -93,16 +91,7 @@ pub fn manifest() -> Value {
                 "default": 10.0,
                 "min": 0.0,
                 "max": 100.0,
-                "decimals": 1
-            },
-
-            // Grid & Sampling
-            {
-                "id": "sampling_mode",
-                "name": "采样方式",
-                "type": "popup",
-                "options": ["单元格平均 (抗锯齿)", "连续过渡", "单元格中心"],
-                "default": 0,
+                "decimals": 1,
                 "group": "网点与采样"
             },
             {
@@ -113,6 +102,14 @@ pub fn manifest() -> Value {
                 "min": -50.0,
                 "max": 50.0,
                 "decimals": 1,
+                "group": "网点与采样"
+            },
+            {
+                "id": "sampling_mode",
+                "name": "采样方式",
+                "type": "popup",
+                "options": ["单元格平均 (抗锯齿)", "连续过渡", "单元格中心"],
+                "default": 0,
                 "group": "网点与采样"
             },
             {
@@ -166,6 +163,13 @@ pub fn manifest() -> Value {
             },
 
             // Screen Angles (CMYK & RGB)
+            {
+                "id": "angle",
+                "name": "主角度",
+                "type": "angle",
+                "default": 0.0,
+                "group": "分色角度"
+            },
             {
                 "id": "c_angle",
                 "name": "青 / 红角度 (C/R)",

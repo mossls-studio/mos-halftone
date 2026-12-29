@@ -32,15 +32,15 @@ IDX = {
     "color_mode": 0,
     "dot_shape": 1,
     "frequency": 2,
-    "angle": 3,
-    "softness": 4,
+    "softness": 3,
+    "dot_gain": 4,
     "sampling_mode": 5,
-    "dot_gain": 6,
-    "offset_x": 7,
-    "offset_y": 8,
-    "brightness": 9,
-    "contrast": 10,
-    "invert": 11,
+    "offset_x": 6,
+    "offset_y": 7,
+    "brightness": 8,
+    "contrast": 9,
+    "invert": 10,
+    "angle": 11,
     "c_angle": 12,
     "m_angle": 13,
     "y_angle": 14,
@@ -62,10 +62,10 @@ IDX = {
 
 def make_params(**overrides):
     p = [
-        0.0, 0.0, 80.0, 0.0, 10.0,             # 0..4
-        0.0, 0.0, 0.0, 0.0,                    # 5..8
-        0.0, 0.0, 0.0,                         # 9..11
-        15.0, 75.0, 0.0, 45.0, 100.0,          # 12..16
+        0.0, 0.0, 80.0, 10.0, 0.0,             # 0..4
+        0.0, 0.0, 0.0,                         # 5..7
+        0.0, 0.0, 0.0,                         # 8..10
+        0.0, 15.0, 75.0, 0.0, 45.0, 100.0,     # 11..16
         0.04, 0.04, 0.05, 1.0,                 # 17..20 fg_color
         0.98, 0.97, 0.95, 1.0,                 # 21..24 bg_color
         1.0, 1.0, 100.0,                       # 25..27
@@ -546,7 +546,7 @@ def test_effectcraft_e2e(exe):
             {"command": "layer.newSolid", "params": {"name": "MidTone", "color": [0.62, 0.42, 0.32], "width": 640, "height": 360}},
             {"command": "effect.apply", "params": {"comp": "HalftoneTest", "layer": "#1", "effect": EFFECT}},
             {"command": "prop.set", "params": {"comp": "HalftoneTest", "layer": "#1", "path": "effects/#1/color_mode", "value": 1}},
-            {"command": "prop.set", "params": {"comp": "HalftoneTest", "layer": "#1", "path": "effects/#1/frequency", "value": 42.0}},
+            {"command": "prop.set", "params": {"comp": "HalftoneTest", "layer": "#1", "path": "effects/#1/网点与采样/frequency", "value": 42.0}},
             {"command": "renderQueue.add", "params": {"comp": "HalftoneTest", "format": "png", "timeSpan": "custom", "start": 0.0, "duration": 0.05, "output": out_png}},
             {"command": "renderQueue.render", "params": {"wait": True}},
         ]
